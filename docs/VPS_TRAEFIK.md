@@ -10,7 +10,7 @@ scp -r pi@192.168.0.42:/PFAD/ZUR/APP/data .\pi-data     # inventory.json + Uploa
 (Pfad prüfen: `ssh pi@192.168.0.42 "systemctl cat werkstatt"` zeigt WorkingDirectory.) Pi-Service erst danach stoppen.
 
 ## 2. DNS
-A-Eintrag für die gewünschte (Sub-)Domain auf die VPS-IP, bei Cloudflare graue Wolke (nur DNS).
+A-Eintrag für die Subdomain `inventar` (inventar.regattazeit.ch) auf die VPS-IP, bei Cloudflare graue Wolke (nur DNS).
 
 ## 3. Auf dem VPS (Bash, root)
 ```bash
