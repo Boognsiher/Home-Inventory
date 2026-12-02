@@ -1,0 +1,19 @@
+# Betrieb hinter dem bestehenden Traefik auf dem VPS (Ports 80/443, Certresolver "letsencrypt").
+# In der .env:  COMPOSE_FILE=docker-compose.yml:docker-compose.traefik.yml
+# Zugriff nur mit Benutzername/Passwort (Basic Auth, Hash in INVENTAR_BASICAUTH).
+services:
+  werkstatt-inventar:
+    ports: !override
+      - "127.0.0.1:${VPS_PORT:-3013}:5000"
+    labels:
+      - traefik.enable=true
+      - "traefik.http.routers.inventar.rule=Host(`${INVENTAR_DOMAIN:?Bitte INVENTAR_DOMAIN in der .env setzen}`)"
+      - traefik.http.routers.inventar.entrypoints=websecure
+      - traefik.http.routers.inventar.tls=true
+      - traefik.http.routers.inventar.tls.certresolver=letsencrypt
+      - traefik.http.routers.inventar.middlewares=inventar-auth,inventar-sec
+      - "traefik.http.middlewares.inventar-auth.basicauth.users=${INVENTAR_BASICAUTH:?Bitte INVENTAR_BASICAUTH in der .env setzen}"
+      - traefik.http.middlewares.inventar-auth.basicauth.removeheader=true
+      - traefik.http.middlewares.inventar-sec.headers.stsSeconds=31536000
+      - traefik.http.middlewares.inventar-sec.headers.customResponseHeaders.X-Robots-Tag=noindex,nofollow
+      - traefik.http.services.inventar.loadbalancer.server.port=5000
